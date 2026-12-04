@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run RUSKAYA development server",
+			"type": "shell",
+			"command": "npx.cmd next dev --hostname 0.0.0.0",
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
