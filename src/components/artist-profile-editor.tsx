@@ -115,14 +115,14 @@ export function ArtistProfileEditor({
         <form
           id="artist-profile-editor"
           action={formAction}
-          className="mt-4 max-w-2xl space-y-4 rounded-2xl border border-white/10 bg-[#1c2541]/70 p-5 md:p-6"
+          className="mt-4 max-w-2xl space-y-4 rounded-2xl border border-white/10 bg-[var(--surface-elevated)]/70 p-5 md:p-6"
         >
           <input type="hidden" name="artistId" value={artistId} />
-          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-white/[0.08] bg-[#0b132b]/60 p-4">
+          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-white/[0.08] bg-[var(--background)]/60 p-4">
             <div
               role="img"
               aria-label={`${displayName} profile photo`}
-              className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-full border border-white/15 bg-[#3a506b] bg-cover bg-center text-xl font-semibold text-white/75"
+              className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-full border border-white/15 bg-[var(--accent)] bg-cover bg-center text-xl font-semibold text-white/75"
               style={avatarUrl ? { backgroundImage: `url("${avatarUrl}")` } : undefined}
             >
               {!avatarUrl ? displayName.slice(0, 2).toUpperCase() : null}
@@ -143,8 +143,8 @@ export function ArtistProfileEditor({
                 />
               </label>
             </div>
-            {avatarError ? <p role="alert" className="w-full text-sm text-[#ff9b9b]">{avatarError}</p> : null}
-            {avatarMessage ? <p role="status" className="w-full text-sm text-[#6fffe9]">{avatarMessage}</p> : null}
+            {avatarError ? <p role="alert" className="w-full text-sm text-[var(--accent)]">{avatarError}</p> : null}
+            {avatarMessage ? <p role="status" className="w-full text-sm text-[var(--accent)]">{avatarMessage}</p> : null}
           </div>
           <label className="block space-y-2 text-sm text-white/75">
             Artist or professional name
@@ -154,7 +154,7 @@ export function ArtistProfileEditor({
               required
               minLength={2}
               maxLength={80}
-              className="h-11 w-full rounded-xl border border-white/10 bg-[#0b132b] px-3 text-white"
+              className="h-11 w-full rounded-xl border border-white/10 bg-[var(--background)] px-3 text-white"
             />
           </label>
           <label className="block space-y-2 text-sm text-white/75">
@@ -164,17 +164,17 @@ export function ArtistProfileEditor({
               defaultValue={biography ?? ""}
               maxLength={1000}
               rows={5}
-              className="w-full resize-y rounded-xl border border-white/10 bg-[#0b132b] px-3 py-2.5 text-white"
+              className="w-full resize-y rounded-xl border border-white/10 bg-[var(--background)] px-3 py-2.5 text-white"
               placeholder="Share a little about your music and story."
             />
             <span className="block text-xs text-white/40">Up to 1000 characters. Leave blank to remove your bio.</span>
           </label>
-          {state.error ? <p role="alert" className="text-sm text-[#ff9b9b]">{state.error}</p> : null}
-          {state.message ? <p role="status" className="text-sm text-[#6fffe9]">{state.message}</p> : null}
+          {state.error ? <p role="alert" className="text-sm text-[var(--accent)]">{state.error}</p> : null}
+          {state.message ? <p role="status" className="text-sm text-[var(--accent)]">{state.message}</p> : null}
           <button
             type="submit"
             disabled={pending}
-            className="h-11 rounded-xl bg-[#5bc0be] px-5 font-semibold text-[#0b132b] hover:bg-[#6fffe9] disabled:opacity-50"
+            className="h-11 rounded-xl bg-[var(--accent)] px-5 font-semibold text-[var(--button-text)] hover:bg-[var(--accent)] disabled:opacity-50"
           >
             {pending ? "Saving…" : "Save profile"}
           </button>

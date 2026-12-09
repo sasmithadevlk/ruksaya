@@ -16,11 +16,11 @@ export function ArtistOnboardingForm() {
           required
           minLength={2}
           maxLength={80}
-          className="h-11 w-full rounded-xl border border-white/10 bg-[#0b132b] px-3 text-white"
+          className="h-11 w-full rounded-xl border border-white/10 bg-[var(--background)] px-3 text-white"
         />
       </label>
-      {state.error ? <p role="alert" className="text-sm text-[#6fffe9]">{state.error}</p> : null}
-      <button disabled={pending} className="h-11 rounded-xl bg-[#5bc0be] px-5 font-semibold text-[#0b132b] disabled:opacity-50">
+      {state.error ? <p role="alert" className="text-sm text-[var(--accent)]">{state.error}</p> : null}
+      <button disabled={pending} className="h-11 rounded-xl bg-[var(--accent)] px-5 font-semibold text-[var(--button-text)] disabled:opacity-50">
         {pending ? "Creating…" : "Create artist profile"}
       </button>
     </form>

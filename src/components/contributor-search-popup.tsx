@@ -246,10 +246,10 @@ export function ContributorSearchPopup({
         {selected.length ? (
           <ul className="space-y-2">
             {selected.map((contributor, index) => (
-              <li key={`${contributor.id ?? contributor.name}-${index}`} className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[#1c2541]/60 px-3 py-2">
+              <li key={`${contributor.id ?? contributor.name}-${index}`} className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-[var(--surface-elevated)]/60 px-3 py-2">
                 <span className="min-w-0 truncate text-sm text-white/85">
                   {contributor.name}
-                  {contributor.id ? null : <span className="ml-2 text-[10px] uppercase tracking-wide text-[#6fffe9]/70">New contributor</span>}
+                  {contributor.id ? null : <span className="ml-2 text-[10px] uppercase tracking-wide text-[var(--accent)]/70">New contributor</span>}
                 </span>
                 <button
                   type="button"
@@ -271,12 +271,12 @@ export function ContributorSearchPopup({
             setSelectionError("");
             setOpen(true);
           }}
-          className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#5bc0be]/30 px-3 text-xs font-medium text-[#a6fff2] hover:bg-[#5bc0be]/10 disabled:opacity-50"
+          className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--accent)]/30 px-3 text-xs font-medium text-[var(--accent)] hover:bg-[var(--accent)]/10 disabled:opacity-50"
         >
           <Search size={14} />
           Search or add contributor
         </button>
-        {selectionError ? <p role="alert" className="text-xs text-[#6fffe9]">{selectionError}</p> : null}
+        {selectionError ? <p role="alert" className="text-xs text-[var(--accent)]">{selectionError}</p> : null}
       </div>
 
       {open ? (
@@ -291,11 +291,11 @@ export function ContributorSearchPopup({
             role="dialog"
             aria-modal="true"
             aria-labelledby="contributor-search-title"
-            className="flex max-h-[85dvh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#10182f] shadow-2xl"
+            className="flex max-h-[85dvh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[var(--background)] shadow-2xl"
           >
             <header className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#6fffe9]">Contributor directory</p>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)]">Contributor directory</p>
                 <h2 id="contributor-search-title" className="mt-1 text-lg font-semibold">Find or add a contributor</h2>
                 <p className="mt-1 text-xs text-white/45">This is a contributor card, not an artist profile.</p>
               </div>
@@ -311,7 +311,7 @@ export function ContributorSearchPopup({
             </header>
 
             <div className="overflow-y-auto p-5">
-              <label className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#0b132b] px-3">
+              <label className="flex items-center gap-2 rounded-xl border border-white/10 bg-[var(--background)] px-3">
                 <Search size={16} className="shrink-0 text-white/40" />
                 <input
                   ref={searchInputRef}
@@ -334,14 +334,14 @@ export function ContributorSearchPopup({
                 <p className="py-5 text-center text-sm text-white/45">Type at least 2 characters to search.</p>
               ) : null}
               {loading ? <p role="status" className="py-5 text-center text-sm text-white/50">Searching contributors…</p> : null}
-              {error ? <p role="alert" className="py-4 text-sm text-[#6fffe9]">{error}</p> : null}
+              {error ? <p role="alert" className="py-4 text-sm text-[var(--accent)]">{error}</p> : null}
 
               {!loading && !error && trimmedQuery.length >= 2 ? (
                 <ul className="mt-3 space-y-2">
                   {results.map((contributor) => (
                     <li key={contributor.id} className="rounded-xl border border-white/[0.08] bg-white/[0.025] p-3">
                       <div className="flex items-center gap-3">
-                        <div aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#3a506b] text-xs font-semibold text-[#a6fff2]">
+                        <div aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--accent)] text-xs font-semibold text-[var(--accent)]">
                           {contributor.name.split(/\s+/).slice(0, 2).map((part) => part[0] ?? "").join("").toUpperCase()}
                         </div>
                         <div className="min-w-0 flex-1">
@@ -360,7 +360,7 @@ export function ContributorSearchPopup({
                           type="button"
                           disabled={disabled}
                           onClick={() => addContributor(contributor)}
-                          className="shrink-0 rounded-lg bg-[#5bc0be] px-3 py-2 text-xs font-semibold text-[#0b132b] hover:bg-[#6fffe9] disabled:opacity-50"
+                          className="shrink-0 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-[var(--button-text)] hover:bg-[var(--accent)] disabled:opacity-50"
                         >
                           Select
                         </button>
@@ -375,7 +375,7 @@ export function ContributorSearchPopup({
                   type="button"
                   disabled={disabled || trimmedQuery.length > 100}
                   onClick={() => addContributor({ id: null, name: trimmedQuery })}
-                  className="mt-3 w-full rounded-xl border border-dashed border-[#5bc0be]/35 px-4 py-3 text-left text-sm text-[#a6fff2] hover:bg-[#5bc0be]/[0.07] disabled:opacity-50"
+                  className="mt-3 w-full rounded-xl border border-dashed border-[var(--accent)]/35 px-4 py-3 text-left text-sm text-[var(--accent)] hover:bg-[var(--accent)]/[0.07] disabled:opacity-50"
                 >
                   Add “{trimmedQuery}” as a new contributor
                 </button>

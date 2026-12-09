@@ -52,7 +52,7 @@ export function AdminReviewPanel({ tracks }: { tracks: ReviewQueueTrack[] }) {
 
   return (
     <section>
-      {error ? <p role="alert" className="mb-5 rounded-xl border border-[#5bc0be]/20 bg-[#1c2541] p-4 text-sm text-[#6fffe9]">{error}</p> : null}
+      {error ? <p role="alert" className="mb-5 rounded-xl border border-[var(--accent)]/20 bg-[var(--surface-elevated)] p-4 text-sm text-[var(--accent)]">{error}</p> : null}
       {tracks.length ? (
         <ul className="space-y-5">
           {tracks.map((track) => (
@@ -60,7 +60,7 @@ export function AdminReviewPanel({ tracks }: { tracks: ReviewQueueTrack[] }) {
           ))}
         </ul>
       ) : (
-        <div className="rounded-2xl border border-white/10 bg-[#1c2541]/65 p-8 text-center">
+        <div className="rounded-2xl border border-white/10 bg-[var(--surface-elevated)]/65 p-8 text-center">
           <h2 className="text-lg font-semibold">The queue is clear</h2>
           <p className="mt-2 text-sm text-white/50">Submitted releases will appear here for review.</p>
         </div>
@@ -82,16 +82,16 @@ function ReviewCard({
   const date = new Date(track.created_at);
 
   return (
-    <li className="rounded-2xl border border-white/10 bg-[#1c2541]/65 p-5 md:p-6">
+    <li className="rounded-2xl border border-white/10 bg-[var(--surface-elevated)]/65 p-5 md:p-6">
       <div className="flex flex-col gap-5 md:flex-row">
         <div
           role="img"
           aria-label={`${track.title} cover artwork`}
-          className="h-32 w-32 shrink-0 rounded-xl bg-[#3a506b] bg-cover bg-center"
+          className="h-32 w-32 shrink-0 rounded-xl bg-[var(--accent)] bg-cover bg-center"
           style={track.coverUrl ? { backgroundImage: `url("${track.coverUrl}")` } : undefined}
         />
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5bc0be]">Submitted by {track.artist}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Submitted by {track.artist}</p>
           <h2 className="mt-1 text-xl font-semibold">{track.title}</h2>
           <p className="mt-1 text-xs text-white/45">
             {[track.genre, Number.isNaN(date.getTime()) ? null : date.toLocaleDateString()].filter(Boolean).join(" · ") || "Genre not specified"}
@@ -127,11 +127,11 @@ function ReviewCard({
             onChange={(event) => setNotes(event.target.value)}
             maxLength={500}
             rows={2}
-            className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#0b132b] px-3 py-2 text-sm text-white"
+            className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[var(--background)] px-3 py-2 text-sm text-white"
           />
         </label>
         <div className="mt-3 flex flex-wrap gap-3">
-          <button type="button" disabled={busy} onClick={() => onReview(track, "publish", notes)} className="rounded-xl bg-[#5bc0be] px-5 py-2.5 text-sm font-semibold text-[#0b132b] disabled:opacity-50">
+          <button type="button" disabled={busy} onClick={() => onReview(track, "publish", notes)} className="rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--button-text)] disabled:opacity-50">
             {busy ? "Saving…" : "Approve & publish"}
           </button>
           <button type="button" disabled={busy} onClick={() => onReview(track, "reject", notes)} className="rounded-xl border border-white/15 px-5 py-2.5 text-sm font-semibold text-white/75 disabled:opacity-50">

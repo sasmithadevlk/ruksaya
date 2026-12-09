@@ -48,11 +48,11 @@ async function AdminPageContent() {
   if (!parsedAdmin.data) {
     return (
       <main className="grid min-h-dvh place-items-center px-5 py-12">
-        <section className="w-full max-w-lg rounded-3xl border border-white/10 bg-[#1c2541] p-8">
-          <Link href="/" className="text-xs font-bold tracking-[0.24em] text-[#6fffe9]">RUSKAYA</Link>
+        <section className="w-full max-w-lg rounded-3xl border border-white/10 bg-[var(--surface-elevated)] p-8">
+          <Link href="/" className="text-xs font-bold tracking-[0.24em] text-[var(--accent)]">RUSKAYA</Link>
           <h1 className="mt-6 text-2xl font-semibold">Admin access required</h1>
           <p className="mt-3 text-sm leading-6 text-white/55">This account is not authorized to review releases. Add its Supabase Auth user ID to the admin allow-list in the Supabase SQL Editor.</p>
-          <Link href="/" className="mt-6 inline-block text-sm font-semibold text-[#6fffe9]">Return to music</Link>
+          <Link href="/" className="mt-6 inline-block text-sm font-semibold text-[var(--accent)]">Return to music</Link>
         </section>
       </main>
     );
@@ -88,12 +88,13 @@ async function AdminPageContent() {
       <div className="mx-auto max-w-6xl">
         <header className="mb-9 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <Link href="/" className="text-xs font-bold tracking-[0.24em] text-[#6fffe9]">RUSKAYA</Link>
-            <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[#5bc0be]">Admin</p>
+            <Link href="/" className="text-xs font-bold tracking-[0.24em] text-[var(--accent)]">RUSKAYA</Link>
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent)]">Admin</p>
             <h1 className="mt-1 text-3xl font-semibold">Release review</h1>
             <p className="mt-2 text-sm text-white/50">{tracks.length} {tracks.length === 1 ? "track" : "tracks"} awaiting review</p>
           </div>
           <div className="flex items-center gap-3">
+            <Link href="/blog" className="rounded-xl border border-white/10 px-4 py-2 text-sm text-white/70 hover:bg-white/[0.05]">Community blog</Link>
             <Link href="/artist-studio" className="rounded-xl border border-white/10 px-4 py-2 text-sm text-white/70 hover:bg-white/[0.05]">Artist studio</Link>
             <form action={signOutAction}>
               <button className="rounded-xl border border-white/10 px-4 py-2 text-sm text-white/70 hover:bg-white/[0.05]">Sign out</button>

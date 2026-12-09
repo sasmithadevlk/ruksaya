@@ -272,56 +272,56 @@ export function TrackManager({
 
   return (
     <div className="space-y-8">
-      <section id="track-upload" className="scroll-mt-24 rounded-2xl border border-white/10 bg-[#1c2541]/65 p-5 md:p-6">
+      <section id="track-upload" className="scroll-mt-24 rounded-2xl border border-white/10 bg-[var(--surface-elevated)]/65 p-5 md:p-6">
         <h2 className="text-xl font-semibold">Upload a track</h2>
         <p className="mt-1 text-sm text-white/50">New releases start as private drafts. Add required credits to submit them for approval.</p>
         <form onSubmit={createTrack} className="mt-5 grid gap-4 md:grid-cols-2">
           <label className="space-y-2 text-sm text-white/70 md:col-span-2">
             Track title
-            <input name="title" required maxLength={120} className="h-11 w-full rounded-xl border border-white/10 bg-[#0b132b] px-3 text-white" />
+            <input name="title" required maxLength={120} className="h-11 w-full rounded-xl border border-white/10 bg-[var(--background)] px-3 text-white" />
           </label>
           <label className="space-y-2 text-sm text-white/70">
             Genre
-            <input name="genre" maxLength={80} className="h-11 w-full rounded-xl border border-white/10 bg-[#0b132b] px-3 text-white" />
+            <input name="genre" maxLength={80} className="h-11 w-full rounded-xl border border-white/10 bg-[var(--background)] px-3 text-white" />
           </label>
           <label className="space-y-2 text-sm text-white/70">
             Release date
-            <input name="releaseDate" type="date" className="h-11 w-full rounded-xl border border-white/10 bg-[#0b132b] px-3 text-white" />
+            <input name="releaseDate" type="date" className="h-11 w-full rounded-xl border border-white/10 bg-[var(--background)] px-3 text-white" />
           </label>
           <label className="space-y-2 text-sm text-white/70">
             Audio (MP3, WAV, FLAC; up to 100 MB)
-            <input name="audio" type="file" accept=".mp3,.wav,.flac,audio/mpeg,audio/wav,audio/flac" required className="block w-full text-xs text-white/60 file:mr-3 file:rounded-lg file:border-0 file:bg-[#3a506b] file:px-3 file:py-2 file:text-white" />
+            <input name="audio" type="file" accept=".mp3,.wav,.flac,audio/mpeg,audio/wav,audio/flac" required className="block w-full text-xs text-white/60 file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--accent)] file:px-3 file:py-2 file:text-white" />
           </label>
           <label className="space-y-2 text-sm text-white/70">
             Cover artwork (JPG, PNG, WebP; up to 10 MB)
-            <input name="cover" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required className="block w-full text-xs text-white/60 file:mr-3 file:rounded-lg file:border-0 file:bg-[#3a506b] file:px-3 file:py-2 file:text-white" />
+            <input name="cover" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required className="block w-full text-xs text-white/60 file:mr-3 file:rounded-lg file:border-0 file:bg-[var(--accent)] file:px-3 file:py-2 file:text-white" />
           </label>
           <label className="flex items-center gap-2 text-sm text-white/70 md:col-span-2">
-            <input name="isExplicit" type="checkbox" className="accent-[#5bc0be]" /> Explicit content
+            <input name="isExplicit" type="checkbox" className="accent-[var(--accent)]" /> Explicit content
           </label>
           <div className="md:col-span-2">
-            <button disabled={busy} className="h-11 rounded-xl bg-[#5bc0be] px-5 font-semibold text-[#0b132b] disabled:opacity-50">
+            <button disabled={busy} className="h-11 rounded-xl bg-[var(--accent)] px-5 font-semibold text-[var(--button-text)] disabled:opacity-50">
               {busy ? "Uploading…" : "Save draft"}
             </button>
           </div>
         </form>
       </section>
 
-      <section id="your-tracks" className="scroll-mt-24 rounded-2xl border border-white/10 bg-[#1c2541]/65 p-5 md:p-6">
+      <section id="your-tracks" className="scroll-mt-24 rounded-2xl border border-white/10 bg-[var(--surface-elevated)]/65 p-5 md:p-6">
         <h2 className="text-xl font-semibold">Your tracks</h2>
-        {error ? <p role="alert" className="mt-4 rounded-lg bg-[#0b132b] p-3 text-sm text-[#6fffe9]">{error}</p> : null}
-        {message ? <p role="status" className="mt-4 text-sm text-[#6fffe9]">{message}</p> : null}
+        {error ? <p role="alert" className="mt-4 rounded-lg bg-[var(--background)] p-3 text-sm text-[var(--accent)]">{error}</p> : null}
+        {message ? <p role="status" className="mt-4 text-sm text-[var(--accent)]">{message}</p> : null}
         {tracks.length ? (
           <ul className="mt-4 divide-y divide-white/[0.08]">
             {tracks.map((track) => (
               <li key={track.id} className="py-4">
                 {editingId === track.id ? (
                   <form onSubmit={(event) => void updateTrack(event, track)} className="grid gap-3 md:grid-cols-3">
-                    <input name="title" defaultValue={track.title} required maxLength={120} aria-label="Track title" className="h-10 rounded-lg border border-white/10 bg-[#0b132b] px-3 text-white" />
-                    <input name="genre" defaultValue={track.genre ?? ""} maxLength={80} aria-label="Genre" className="h-10 rounded-lg border border-white/10 bg-[#0b132b] px-3 text-white" />
-                    <input name="releaseDate" type="date" defaultValue={track.release_date ?? ""} aria-label="Release date" className="h-10 rounded-lg border border-white/10 bg-[#0b132b] px-3 text-white" />
+                    <input name="title" defaultValue={track.title} required maxLength={120} aria-label="Track title" className="h-10 rounded-lg border border-white/10 bg-[var(--background)] px-3 text-white" />
+                    <input name="genre" defaultValue={track.genre ?? ""} maxLength={80} aria-label="Genre" className="h-10 rounded-lg border border-white/10 bg-[var(--background)] px-3 text-white" />
+                    <input name="releaseDate" type="date" defaultValue={track.release_date ?? ""} aria-label="Release date" className="h-10 rounded-lg border border-white/10 bg-[var(--background)] px-3 text-white" />
                     <div className="flex gap-2 md:col-span-3">
-                      <button disabled={busy} className="rounded-lg bg-[#5bc0be] px-4 py-2 font-semibold text-[#0b132b] disabled:opacity-50">Save</button>
+                      <button disabled={busy} className="rounded-lg bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--button-text)] disabled:opacity-50">Save</button>
                       <button type="button" onClick={() => setEditingId(null)} className="rounded-lg border border-white/10 px-4 py-2">Cancel</button>
                     </div>
                   </form>
@@ -331,10 +331,10 @@ export function TrackManager({
                       <p className="truncate font-semibold">{track.title}</p>
                       <p className="mt-1 text-xs text-white/45">{track.genre || "Uncategorized"} · {track.status === "pending" ? "Awaiting approval" : track.status === "rejected" ? "Rejected · revision needed" : track.status}</p>
                     </div>
-                    {track.status === "rejected" && track.review_notes ? <p className="w-full text-sm text-[#6fffe9]">Review note: {track.review_notes}</p> : null}
+                    {track.status === "rejected" && track.review_notes ? <p className="w-full text-sm text-[var(--accent)]">Review note: {track.review_notes}</p> : null}
                     {track.status === "draft" || track.status === "rejected" ? <button disabled={busy} onClick={() => setEditingId(track.id)} className="rounded-lg border border-white/10 px-3 py-2 text-xs hover:bg-white/[0.06] disabled:opacity-50">Edit</button> : null}
-                    {track.status === "draft" ? <button disabled={busy} onClick={() => setCreditTrackId(creditTrackId === track.id ? null : track.id)} className="rounded-lg border border-[#5bc0be]/30 px-3 py-2 text-xs text-[#6fffe9] hover:bg-white/[0.06] disabled:opacity-50">Submit for approval</button> : null}
-                    {track.status === "published" ? <button disabled={busy} onClick={() => setDiscussionTrackId(discussionTrackId === track.id ? null : track.id)} className="rounded-lg border border-[#5bc0be]/30 px-3 py-2 text-xs text-[#6fffe9] hover:bg-white/[0.06] disabled:opacity-50">{discussionTrackId === track.id ? "Hide discussion" : "Manage discussion"}</button> : null}
+                    {track.status === "draft" ? <button disabled={busy} onClick={() => setCreditTrackId(creditTrackId === track.id ? null : track.id)} className="rounded-lg border border-[var(--accent)]/30 px-3 py-2 text-xs text-[var(--accent)] hover:bg-white/[0.06] disabled:opacity-50">Submit for approval</button> : null}
+                    {track.status === "published" ? <button disabled={busy} onClick={() => setDiscussionTrackId(discussionTrackId === track.id ? null : track.id)} className="rounded-lg border border-[var(--accent)]/30 px-3 py-2 text-xs text-[var(--accent)] hover:bg-white/[0.06] disabled:opacity-50">{discussionTrackId === track.id ? "Hide discussion" : "Manage discussion"}</button> : null}
                     {track.status !== "published" ? <button disabled={busy} onClick={() => void deleteTrack(track)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-white/60 hover:bg-white/[0.06] disabled:opacity-50">Delete</button> : null}
                   </div>
                 )}

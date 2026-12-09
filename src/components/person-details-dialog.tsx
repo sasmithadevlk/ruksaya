@@ -72,23 +72,23 @@ export function PersonDetailsDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="person-details-title"
-        className="flex max-h-[88dvh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#10182f] shadow-2xl"
+        className="flex max-h-[88dvh] w-full max-w-xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[var(--background)] shadow-2xl"
       >
         <header className="flex items-start justify-between gap-4 border-b border-white/[0.08] p-5 sm:p-6">
           <div className="flex min-w-0 items-center gap-4">
             <div
               role={person.avatarUrl ? "img" : undefined}
               aria-label={person.avatarUrl ? `${person.name} photo` : undefined}
-              className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border border-[#8f83ff]/40 bg-[#292451] bg-cover bg-center text-sm font-bold text-[#c7c0ff]"
+              className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full border border-[var(--accent)]/40 bg-[var(--accent)] bg-cover bg-center text-sm font-bold text-[var(--accent)]"
               style={person.avatarUrl ? { backgroundImage: `url("${person.avatarUrl}")` } : undefined}
             >
               {!person.avatarUrl ? initials(person.name) : null}
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#b8adff]">{person.kind}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)]">{person.kind}</p>
               <h2 id="person-details-title" className="mt-1 flex items-center gap-2 truncate text-xl font-semibold">
                 <span className="truncate">{person.name}</span>
-                {person.isVerified ? <BadgeCheck size={17} className="shrink-0 text-[#8ee8d7]" aria-label="Verified contributor" /> : null}
+                {person.isVerified ? <BadgeCheck size={17} className="shrink-0 text-[var(--accent)]" aria-label="Verified contributor" /> : null}
               </h2>
               <p className="mt-1 text-xs text-white/45">
                 {person.contributions.length} {person.contributions.length === 1 ? "release" : "releases"} in the catalog
@@ -113,7 +113,7 @@ export function PersonDetailsDialog({
             </div>
           ) : null}
           <div className="flex items-center gap-2">
-            <Music2 size={16} className="text-[#b8adff]" />
+            <Music2 size={16} className="text-[var(--accent)]" />
             <h3 className="font-semibold">Contributions</h3>
           </div>
           {person.contributions.length ? (
@@ -123,7 +123,7 @@ export function PersonDetailsDialog({
                   <div
                     role={contribution.coverUrl ? "img" : undefined}
                     aria-label={contribution.coverUrl ? `${contribution.trackTitle} cover artwork` : undefined}
-                    className="h-12 w-12 shrink-0 rounded-xl bg-[#292451] bg-cover bg-center"
+                    className="h-12 w-12 shrink-0 rounded-xl bg-[var(--accent)] bg-cover bg-center"
                     style={contribution.coverUrl ? { backgroundImage: `url("${contribution.coverUrl}")` } : undefined}
                   />
                   <div className="min-w-0 flex-1">
@@ -131,7 +131,7 @@ export function PersonDetailsDialog({
                     <p className="mt-1 truncate text-xs text-white/50">{contribution.artist}</p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {contribution.roles.map((role) => (
-                        <span key={role} className="rounded-full border border-[#8f83ff]/25 bg-[#776bff]/10 px-2 py-1 text-[10px] text-[#c7c0ff]">
+                        <span key={role} className="rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/10 px-2 py-1 text-[10px] text-[var(--accent)]">
                           {role}
                         </span>
                       ))}

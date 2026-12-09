@@ -254,11 +254,11 @@ export function ListenerLibrary({
   return (
     <div className="space-y-10">
       {error ? <p role="alert" className="border border-red-300/30 bg-red-500/10 p-4 text-sm text-red-100">{error}</p> : null}
-      {message ? <p role="status" className="border border-[#5bc0be]/25 bg-[#5bc0be]/[0.07] p-4 text-sm text-[#a6fff2]">{message}</p> : null}
+      {message ? <p role="status" className="border border-[var(--accent)]/25 bg-[var(--accent)]/[0.07] p-4 text-sm text-[var(--accent)]">{message}</p> : null}
 
       <section id="liked-songs" className="scroll-mt-24">
         <div className="mb-4">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5bc0be]">Your music</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Your music</p>
           <h2 className="mt-1 flex items-center gap-2 text-xl font-semibold"><Heart size={19} /> Liked songs</h2>
         </div>
         {likedTracks.length ? (
@@ -284,7 +284,7 @@ export function ListenerLibrary({
 
       <section id="saved-music" className="scroll-mt-24">
         <div className="mb-4">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5bc0be]">Saved music</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Saved music</p>
           <h2 className="mt-1 text-xl font-semibold">Your collection</h2>
         </div>
         {savedTracks.length ? (
@@ -310,7 +310,7 @@ export function ListenerLibrary({
 
       <section id="playlists" className="scroll-mt-24">
         <div className="mb-4">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5bc0be]">Made for you</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Made for you</p>
           <h2 className="mt-1 flex items-center gap-2 text-xl font-semibold"><ListMusic size={19} /> Playlists</h2>
         </div>
         <form onSubmit={(event) => void createPlaylist(event)} className="mb-5 flex flex-wrap gap-3 border border-white/10 bg-white/[0.035] p-4 backdrop-blur-lg">
@@ -321,9 +321,9 @@ export function ListenerLibrary({
             onChange={(event) => setPlaylistName(event.target.value)}
             maxLength={60}
             placeholder="Name your playlist"
-            className="min-w-[220px] flex-1 border border-white/15 bg-black/10 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-[#5bc0be] focus:outline-none"
+            className="min-w-[220px] flex-1 border border-white/15 bg-black/10 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-[var(--accent)] focus:outline-none"
           />
-          <button type="submit" disabled={!playlistName.trim() || busyKey === "create-playlist"} className="inline-flex items-center gap-2 bg-[#5bc0be] px-4 py-2 text-sm font-semibold text-[#0b132b] disabled:opacity-50">
+          <button type="submit" disabled={!playlistName.trim() || busyKey === "create-playlist"} className="inline-flex items-center gap-2 bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--button-text)] disabled:opacity-50">
             <Plus size={16} />
             {busyKey === "create-playlist" ? "Creating…" : "Create playlist"}
           </button>
@@ -337,7 +337,7 @@ export function ListenerLibrary({
                 .filter((track): track is CatalogTrack => track !== undefined);
               const availableTracks = tracks.filter((track) => !playlist.trackIds.includes(track.id));
               return (
-                <li key={playlist.id} className="border border-white/10 bg-[#1c2541]/55 p-4 backdrop-blur-xl">
+                <li key={playlist.id} className="border border-white/10 bg-[var(--surface-elevated)]/55 p-4 backdrop-blur-xl">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <h3 className="truncate font-semibold">{playlist.name}</h3>
@@ -383,7 +383,7 @@ export function ListenerLibrary({
                         id={`playlist-track-${playlist.id}`}
                         value={trackSelections[playlist.id] ?? ""}
                         onChange={(event) => setTrackSelections((current) => ({ ...current, [playlist.id]: event.target.value }))}
-                        className="min-w-0 flex-1 border border-white/15 bg-[#11152f] px-3 py-2 text-sm text-white"
+                        className="min-w-0 flex-1 border border-white/15 bg-[var(--background)] px-3 py-2 text-sm text-white"
                       >
                         <option value="">Choose a published song</option>
                         {availableTracks.map((track) => (
@@ -394,7 +394,7 @@ export function ListenerLibrary({
                         type="button"
                         disabled={!trackSelections[playlist.id] || busyKey === `add-track:${playlist.id}`}
                         onClick={() => void addTrackToPlaylist(playlist)}
-                        className="border border-[#5bc0be]/30 px-3 py-2 text-sm font-semibold text-[#6fffe9] hover:bg-[#5bc0be]/10 disabled:opacity-50"
+                        className="border border-[var(--accent)]/30 px-3 py-2 text-sm font-semibold text-[var(--accent)] hover:bg-[var(--accent)]/10 disabled:opacity-50"
                       >
                         Add
                       </button>
@@ -411,7 +411,7 @@ export function ListenerLibrary({
 
       <section id="followed-artists" className="scroll-mt-24">
         <div className="mb-4">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5bc0be]">Stay connected</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Stay connected</p>
           <h2 className="mt-1 text-xl font-semibold">Artists you follow</h2>
         </div>
         {followedArtists.length ? (
@@ -422,7 +422,7 @@ export function ListenerLibrary({
                   <div
                     role={artist.avatarUrl ? "img" : undefined}
                     aria-label={artist.avatarUrl ? `${artist.name} profile photo` : undefined}
-                    className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden border border-white/10 bg-[#3a506b] bg-cover bg-center text-xs font-semibold text-white/65"
+                    className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden border border-white/10 bg-[var(--accent)] bg-cover bg-center text-xs font-semibold text-white/65"
                     style={artist.avatarUrl ? { backgroundImage: `url("${artist.avatarUrl}")` } : undefined}
                   >
                     {!artist.avatarUrl ? artist.name.slice(0, 1).toUpperCase() : null}
@@ -444,7 +444,7 @@ export function ListenerLibrary({
 
       <section id="explore" className="scroll-mt-24">
         <div className="mb-4">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5bc0be]">Explore</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Explore</p>
           <h2 className="mt-1 text-xl font-semibold">Published releases</h2>
         </div>
         {tracks.length ? (
@@ -491,17 +491,32 @@ function TrackCard({
   const [discussionOpen, setDiscussionOpen] = useState(false);
 
   return (
-    <article className="overflow-hidden border border-white/10 bg-[#1c2541]/65 backdrop-blur-xl">
+    <article className="overflow-hidden border border-white/10 bg-[var(--surface-elevated)]/65 backdrop-blur-xl">
       <div
         role="img"
         aria-label={`${track.title} cover artwork`}
-        className="aspect-square bg-[#3a506b] bg-cover bg-center"
+        className="aspect-square bg-[var(--accent)] bg-cover bg-center"
         style={track.coverUrl ? { backgroundImage: `url("${track.coverUrl}")` } : undefined}
       />
       <div className="p-4">
         <h3 className="truncate font-semibold">{track.title}</h3>
         <p className="mt-1 truncate text-sm text-white/50">{track.artist}{track.genre ? ` · ${track.genre}` : ""}</p>
-        {track.audioUrl ? <audio controls preload="none" src={track.audioUrl} className="mt-3 h-10 w-full" /> : <p className="mt-3 text-xs text-white/40">Audio unavailable</p>}
+        {track.source === "youtube_music" && track.externalId ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(track.externalId)}?rel=0`}
+            title={`YouTube player: ${track.title} by ${track.artist}`}
+            width="320"
+            height="200"
+            allow="encrypted-media; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+            className="mt-3 aspect-[8/5] w-full rounded-lg border-0 bg-black"
+          />
+        ) : track.audioUrl ? (
+          <audio controls preload="none" src={track.audioUrl} className="mt-3 h-10 w-full" />
+        ) : (
+          <p className="mt-3 text-xs text-white/40">Audio unavailable</p>
+        )}
         <div className="mt-4 grid grid-cols-2 gap-2">
           <button
             type="button"
@@ -517,7 +532,7 @@ function TrackCard({
             disabled={busyLiked || busySaved}
             aria-pressed={liked}
             onClick={onToggleLiked}
-            className="inline-flex items-center justify-center gap-1 border border-[#5bc0be]/25 px-3 py-2 text-xs font-semibold text-[#6fffe9] hover:bg-[#5bc0be]/10 disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1 border border-[var(--accent)]/25 px-3 py-2 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent)]/10 disabled:opacity-50"
           >
             <Heart size={14} fill={liked ? "currentColor" : "none"} />
             {busyLiked ? "Updating…" : liked ? "Liked" : "Like song"}
@@ -527,7 +542,7 @@ function TrackCard({
           type="button"
           aria-expanded={discussionOpen}
           onClick={() => setDiscussionOpen((open) => !open)}
-          className="mt-3 inline-flex w-full items-center justify-center gap-2 border border-[#5bc0be]/25 px-3 py-2 text-xs font-semibold text-[#6fffe9] transition hover:bg-[#5bc0be]/10"
+          className="mt-3 inline-flex w-full items-center justify-center gap-2 border border-[var(--accent)]/25 px-3 py-2 text-xs font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)]/10"
         >
           <MessageCircle size={14} />
           {discussionOpen ? "Hide discussion" : "Comments & replies"}

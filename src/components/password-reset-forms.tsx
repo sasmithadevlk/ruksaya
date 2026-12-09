@@ -18,15 +18,15 @@ export function PasswordResetRequestForm() {
           autoComplete="email"
           required
           maxLength={254}
-          className="h-11 w-full rounded-xl border border-white/10 bg-[#0b132b] px-3 text-white"
+          className="h-11 w-full rounded-xl border border-white/10 bg-[var(--background)] px-3 text-white"
         />
       </label>
-      {state.error ? <p role="alert" className="text-sm text-[#6fffe9]">{state.error}</p> : null}
-      {state.message ? <p role="status" className="text-sm leading-5 text-[#6fffe9]">{state.message}</p> : null}
+      {state.error ? <p role="alert" className="text-sm text-[var(--accent)]">{state.error}</p> : null}
+      {state.message ? <p role="status" className="text-sm leading-5 text-[var(--accent)]">{state.message}</p> : null}
       <button
         type="submit"
         disabled={pending}
-        className="h-11 w-full rounded-xl bg-[#5bc0be] font-semibold text-[#0b132b] hover:bg-[#6fffe9] disabled:opacity-50"
+        className="h-11 w-full rounded-xl bg-[var(--accent)] font-semibold text-[var(--button-text)] hover:bg-[var(--accent)] disabled:opacity-50"
       >
         {pending ? "Sending…" : "Send reset link"}
       </button>
@@ -48,7 +48,7 @@ export function UpdatePasswordForm() {
           required
           minLength={8}
           maxLength={128}
-          className="h-11 w-full rounded-xl border border-white/10 bg-[#0b132b] px-3 text-white"
+          className="h-11 w-full rounded-xl border border-white/10 bg-[var(--background)] px-3 text-white"
         />
       </label>
       <label className="block space-y-2 text-sm text-white/75">
@@ -60,19 +60,19 @@ export function UpdatePasswordForm() {
           required
           minLength={8}
           maxLength={128}
-          className="h-11 w-full rounded-xl border border-white/10 bg-[#0b132b] px-3 text-white"
+          className="h-11 w-full rounded-xl border border-white/10 bg-[var(--background)] px-3 text-white"
         />
       </label>
       {state.error ? (
         <>
-          <p role="alert" className="text-sm text-[#6fffe9]">{state.error}</p>
-          {state.error.includes("invalid or expired") ? <Link href="/forgot-password" className="block text-sm font-semibold text-[#6fffe9]">Request another reset link</Link> : null}
+          <p role="alert" className="text-sm text-[var(--accent)]">{state.error}</p>
+          {state.error.includes("invalid or expired") ? <Link href="/forgot-password" className="block text-sm font-semibold text-[var(--accent)]">Request another reset link</Link> : null}
         </>
       ) : null}
       <button
         type="submit"
         disabled={pending}
-        className="h-11 w-full rounded-xl bg-[#5bc0be] font-semibold text-[#0b132b] hover:bg-[#6fffe9] disabled:opacity-50"
+        className="h-11 w-full rounded-xl bg-[var(--accent)] font-semibold text-[var(--button-text)] hover:bg-[var(--accent)] disabled:opacity-50"
       >
         {pending ? "Updating…" : "Update password"}
       </button>

@@ -132,15 +132,15 @@ export function ArtistTrackDiscussion({
   const rootComments = comments.filter((comment) => comment.parent_comment_id === null);
 
   return (
-    <section className="mt-4 border border-white/10 bg-[#11182d]/65 p-4 backdrop-blur-xl" aria-label={`Discussion for ${trackTitle}`}>
+    <section className="mt-4 border border-white/10 bg-[var(--background)]/65 p-4 backdrop-blur-xl" aria-label={`Discussion for ${trackTitle}`}>
       <header className="mb-4">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#5bc0be]">Artist tools</p>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Artist tools</p>
         <h3 className="mt-1 text-lg font-semibold">Song discussion</h3>
         <p className="mt-1 text-xs text-white/50">Reply as the artist and pin one comment for this song. Pinning another replaces the current pin.</p>
       </header>
 
       {error ? <p role="alert" className="mb-3 border border-red-300/30 bg-red-500/10 p-3 text-sm text-red-100">{error}</p> : null}
-      {message ? <p role="status" className="mb-3 border border-[#5bc0be]/25 bg-[#5bc0be]/[0.07] p-3 text-sm text-[#a6fff2]">{message}</p> : null}
+      {message ? <p role="status" className="mb-3 border border-[var(--accent)]/25 bg-[var(--accent)]/[0.07] p-3 text-sm text-[var(--accent)]">{message}</p> : null}
       {loading ? <p className="py-4 text-sm text-white/50">Loading discussion…</p> : null}
       {!loading && !error && !rootComments.length ? <p className="py-4 text-sm text-white/50">There are no comments to manage yet.</p> : null}
 
@@ -161,8 +161,8 @@ export function ArtistTrackDiscussion({
                   onClick={() => void togglePin(comment)}
                 />
               </div>
-              <form onSubmit={(event) => void replyToComment(event, comment.id)} className="ml-4 mt-3 border-l-2 border-[#5bc0be]/35 pl-4">
-                <label htmlFor={`artist-reply-${trackId}-${comment.id}`} className="mb-2 block text-sm font-medium text-[#a6fff2]">
+              <form onSubmit={(event) => void replyToComment(event, comment.id)} className="ml-4 mt-3 border-l-2 border-[var(--accent)]/35 pl-4">
+                <label htmlFor={`artist-reply-${trackId}-${comment.id}`} className="mb-2 block text-sm font-medium text-[var(--accent)]">
                   Reply as artist
                 </label>
                 <textarea
@@ -171,14 +171,14 @@ export function ArtistTrackDiscussion({
                   onChange={(event) => setReplyDrafts((current) => ({ ...current, [comment.id]: event.target.value }))}
                   maxLength={1000}
                   rows={2}
-                  className="w-full resize-y border border-[#5bc0be]/25 bg-white/[0.035] px-3 py-2 text-sm text-white focus:border-[#5bc0be] focus:outline-none"
+                  className="w-full resize-y border border-[var(--accent)]/25 bg-white/[0.035] px-3 py-2 text-sm text-white focus:border-[var(--accent)] focus:outline-none"
                 />
                 <div className="mt-2 flex items-center justify-between gap-3">
                   <span className="text-xs text-white/40">{replyText.length}/1000</span>
                   <button
                     type="submit"
                     disabled={!replyText.trim() || busyKey !== null}
-                    className="inline-flex items-center gap-2 bg-[#5bc0be] px-3 py-2 text-sm font-semibold text-[#0b132b] disabled:opacity-50"
+                    className="inline-flex items-center gap-2 bg-[var(--accent)] px-3 py-2 text-sm font-semibold text-[var(--button-text)] disabled:opacity-50"
                   >
                     <Send size={14} />
                     {busyKey === `reply:${comment.id}` ? "Posting…" : "Reply"}
@@ -186,7 +186,7 @@ export function ArtistTrackDiscussion({
                 </div>
               </form>
               {replies.length ? (
-                <div className="ml-4 mt-3 space-y-3 border-l-2 border-[#5bc0be]/25 pl-4 sm:ml-8">
+                <div className="ml-4 mt-3 space-y-3 border-l-2 border-[var(--accent)]/25 pl-4 sm:ml-8">
                   {replies.map((reply) => (
                     <div key={reply.id} className="flex items-start gap-2">
                       <div className="min-w-0 flex-1">
@@ -229,8 +229,8 @@ function PinCommentButton({
       onClick={onClick}
       className={`shrink-0 border px-3 py-2 text-xs font-semibold disabled:opacity-50 ${
         isPinned
-          ? "border-[#d4f36a]/40 bg-[#d4f36a]/10 text-[#d4f36a]"
-          : "border-white/10 text-white/60 hover:border-[#d4f36a]/30 hover:text-[#d4f36a]"
+          ? "border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--accent)]"
+          : "border-white/10 text-white/60 hover:border-[var(--accent)]/30 hover:text-[var(--accent)]"
       }`}
       aria-label={isPinned ? "Unpin this comment" : "Pin this comment"}
     >

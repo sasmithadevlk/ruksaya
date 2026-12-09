@@ -7,10 +7,11 @@ const artistSchema = z.object({
   avatar_path: z.string().nullable(),
 });
 
-const trackSchema = z.object({
+const baseTrackSchema = z.object({
   id: z.string().uuid(),
   title: z.string(),
   artist_id: z.string().uuid(),
+  is_explicit: z.boolean(),
   description: z.string().nullable(),
   genre: z.string().nullable(),
   language: z.string().nullable(),
@@ -18,6 +19,14 @@ const trackSchema = z.object({
   duration_seconds: z.number().int().nonnegative().nullable(),
   cover_path: z.string().nullable(),
   audio_path: z.string().nullable(),
+});
+
+const trackSchema = baseTrackSchema.extend({
+  source: z.enum(["ruskaya", "youtube_music"]),
+  external_id: z.string().nullable(),
+  external_album: z.string().nullable(),
+  external_cover_url: z.string().nullable(),
+  external_url: z.string().nullable(),
 });
 
 const trackCreditSchema = z.object({
@@ -53,6 +62,11 @@ export type CatalogTrack = {
   artistId: string;
   artist: string;
   artistAvatarUrl: string | null;
+  source: "ruskaya" | "youtube_music";
+  externalId: string | null;
+  album: string | null;
+  externalUrl: string | null;
+  isExplicit: boolean;
   description: string | null;
   genre: string | null;
   language: string | null;
@@ -80,7 +94,7 @@ export async function getPublishedTracks(): Promise<CatalogTrack[]> {
     supabase.from("artists").select("id,display_name,avatar_path"),
     supabase
       .from("tracks")
-      .select("id,title,artist_id,description,genre,language,release_date,duration_seconds,cover_path,audio_path")
+      .select("id,title,artist_id,source,external_id,external_album,external_cover_url,external_url,is_explicit,description,genre,language,release_date,duration_seconds,cover_path,audio_path")
       .eq("status", "published")
       .order("created_at", { ascending: false }),
   ]);
@@ -88,20 +102,54 @@ export async function getPublishedTracks(): Promise<CatalogTrack[]> {
   if (artistsResult.error) {
     throw new Error(`Could not load artist catalog: ${artistsResult.error.message}`);
   }
-  if (tracksResult.error) {
-    throw new Error(`Could not load published tracks: ${tracksResult.error.message}`);
-  }
 
   const artists = z.array(artistSchema).safeParse(artistsResult.data);
-  const tracks = z.array(trackSchema).safeParse(tracksResult.data);
-
-  if (!artists.success || !tracks.success) {
+  if (!artists.success) {
     throw new Error("Supabase returned catalog data in an unexpected format.");
   }
 
-  if (!tracks.data.length) return [];
+  let trackRows: z.infer<typeof trackSchema>[];
+  if (
+    tracksResult.error
+    && tracksResult.error.code === "42703"
+    && /column tracks\.source does not exist/i.test(tracksResult.error.message)
+  ) {
+    console.warn("YouTube Music catalog migration is not applied; loading RUSKAYA tracks without external metadata.");
+    const legacyTracksResult = await supabase
+      .from("tracks")
+      .select("id,title,artist_id,is_explicit,description,genre,language,release_date,duration_seconds,cover_path,audio_path")
+      .eq("status", "published")
+      .order("created_at", { ascending: false });
+    if (legacyTracksResult.error) {
+      throw new Error(`Could not load published tracks: ${legacyTracksResult.error.message}`);
+    }
 
-  const trackIds = tracks.data.map((track) => track.id);
+    const legacyTracks = z.array(baseTrackSchema).safeParse(legacyTracksResult.data);
+    if (!legacyTracks.success) {
+      throw new Error("Supabase returned catalog data in an unexpected format.");
+    }
+    trackRows = legacyTracks.data.map((track) => ({
+      ...track,
+      source: "ruskaya",
+      external_id: null,
+      external_album: null,
+      external_cover_url: null,
+      external_url: null,
+    }));
+  } else {
+    if (tracksResult.error) {
+      throw new Error(`Could not load published tracks: ${tracksResult.error.message}`);
+    }
+    const tracks = z.array(trackSchema).safeParse(tracksResult.data);
+    if (!tracks.success) {
+      throw new Error("Supabase returned catalog data in an unexpected format.");
+    }
+    trackRows = tracks.data;
+  }
+
+  if (!trackRows.length) return [];
+
+  const trackIds = trackRows.map((track) => track.id);
   const [creditResult, exceptionResult] = await Promise.all([
     supabase
       .from("track_credits")
@@ -154,7 +202,7 @@ export async function getPublishedTracks(): Promise<CatalogTrack[]> {
     throw new Error("Supabase returned contributor data in an unexpected format.");
   }
 
-  const trackArtistIds = new Set(tracks.data.map((track) => track.artist_id));
+  const trackArtistIds = new Set(trackRows.map((track) => track.artist_id));
   const [contributorAvatarResults, artistAvatarResults] = await Promise.all([
     Promise.all(contributors.data.map(async (contributor) => {
       if (!contributor.avatar_path) return [contributor.id, null] as const;
@@ -225,7 +273,7 @@ export async function getPublishedTracks(): Promise<CatalogTrack[]> {
   const artistNames = new Map(artists.data.map((artist) => [artist.id, artist.display_name]));
 
   return Promise.all(
-    tracks.data.map(async (track) => {
+    trackRows.map(async (track) => {
       const artistName = artistNames.get(track.artist_id);
       if (!artistName) {
         throw new Error(`Track "${track.title}" references an artist that is missing or not visible.`);
@@ -253,12 +301,17 @@ export async function getPublishedTracks(): Promise<CatalogTrack[]> {
         artistId: track.artist_id,
         artist: artistName,
         artistAvatarUrl: artistAvatarById.get(track.artist_id) ?? null,
+        source: track.source,
+        externalId: track.external_id,
+        album: track.external_album,
+        externalUrl: track.external_url,
+        isExplicit: track.is_explicit,
         description: track.description,
         genre: track.genre,
         language: track.language,
         releaseDate: track.release_date,
         durationSeconds: track.duration_seconds,
-        coverUrl: coverResult.data?.signedUrl ?? null,
+        coverUrl: track.external_cover_url ?? coverResult.data?.signedUrl ?? null,
         audioUrl: audioResult.data?.signedUrl ?? null,
         credits: creditsByTrack.get(track.id) ?? [],
         creditExceptions: exceptionsByTrack.get(track.id) ?? [],

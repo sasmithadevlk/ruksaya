@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { TASTE_CHANGE_EVENT } from "@/lib/recommendations";
 
 function errorText(reason: unknown) {
   return reason instanceof Error ? reason.message : String(reason);
@@ -93,6 +94,7 @@ export function ArtistFollowButton({
       const nextFollowing = !following;
       setFollowing(nextFollowing);
       onFollowChange?.(nextFollowing);
+      window.dispatchEvent(new Event(TASTE_CHANGE_EVENT));
     } catch (reason) {
       setError(`Could not update your artist follow: ${errorText(reason)}`);
       console.error("RUSKAYA artist follow update failed", reason);
@@ -104,7 +106,7 @@ export function ArtistFollowButton({
   if (!userId && !loading) {
     return (
       <div>
-        <Link href="/login" className="inline-flex items-center border border-[#5bc0be]/30 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-[#6fffe9] backdrop-blur-lg hover:bg-[#5bc0be]/10">
+        <Link href="/login" className="inline-flex items-center border border-[var(--accent)]/30 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-[var(--accent)] backdrop-blur-lg hover:bg-[var(--accent)]/10">
           Sign in to follow {artistName}
         </Link>
         {error ? <p role="alert" className="mt-2 text-xs text-red-200">{error}</p> : null}
@@ -119,7 +121,7 @@ export function ArtistFollowButton({
         disabled={loading || busy}
         aria-pressed={following}
         onClick={() => void toggleFollow()}
-        className="inline-flex items-center border border-[#5bc0be]/30 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-[#6fffe9] backdrop-blur-lg transition hover:bg-[#5bc0be]/10 disabled:cursor-wait disabled:opacity-50"
+        className="inline-flex items-center border border-[var(--accent)]/30 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-[var(--accent)] backdrop-blur-lg transition hover:bg-[var(--accent)]/10 disabled:cursor-wait disabled:opacity-50"
       >
         {loading ? "Loading…" : following ? "Following" : "Follow artist"}
       </button>

@@ -18,7 +18,11 @@ The homepage shows an explicit setup message until the Supabase variables are pr
 - Song detail popups with contributor photos, a connected DNA map, song metadata, and credits; listeners can open each contributor's published contribution history.
 - Signed-in listeners can like songs, follow artists, create private playlists, and discuss published songs with their email username shown. Artists can reply and pin one comment per song from Artist Studio; artist replies are highlighted.
 - Live catalog search that updates as listeners type and offers artist/contributor result popups.
+- Debounced YouTube Music song search alongside local catalog results; signed-in listeners can import a result as a shared catalog entry and use the player, artist follow, comments, likes, saved library, and playlists. Its DNA view looks up exact recording matches in MusicBrainz and shows its community-maintained contributor relationships with source links; ambiguous matches are withheld. This uses unofficial YouTube Music search and the public MusicBrainz API. MusicBrainz access is for non-commercial use unless separately licensed, is limited to one request per second, and contributor coverage varies.
 - Persistent light and dark themes, with smooth scrolling and hidden scrollbars.
+- Site-wide black, white, and graphite design with blurred hover states and an in-app playback queue; listeners can add, reorder, play, and remove upcoming tracks.
+- Taste-based song suggestions use your liked tracks and followed artists; play them as an auto-generated queue, enable autoplay after the queue, and set a sleep timer by duration or current track.
+- Public community blog feed at `/blog`; signed-in listeners and artists can publish instantly and manage their own posts.
 - Signed URLs for private track audio and artwork.
 - Client-side catalog search and HTML5 audio playback.
 - Responsive RUSKAYA shell with mobile navigation and a safe-area-aware player.
@@ -43,6 +47,10 @@ Apply `202612040004_listener_engagement.sql` after it to enable song likes, arti
 Apply `202612040005_fix_track_comment_rls_recursion.sql` after it to fix recursive row-level security during comment posting. This corrective migration is required if `202612040004_listener_engagement.sql` was already applied.
 Apply `202612040006_artist_discussion_and_pins.sql` after it to show listener email usernames and allow each artist to pin one comment per song.
 Apply `202612040007_listener_comment_replies.sql` after it to let listeners reply to top-level comments; listener and artist replies remain shown in separate roles, with artist reply controls in Artist Studio.
+Apply `202612080001_youtube_music_catalog_items.sql` after it to enable authenticated imports of YouTube Music songs as shared catalog entries for likes, comments, follows, and playlists.
+Until that migration is applied, the existing RUSKAYA catalog still loads, but YouTube Music imports are unavailable.
+Apply `202612090001_public_blog_posts.sql` after it to enable the public community blog. Anyone can read posts; signed-in users can publish, edit, and delete their own posts.
+Apply `202612090002_blog_ranking_and_likes.sql` after it to enable post likes and ranking by trending engagement, newest posts, likes, and artist follower reach.
 
 To grant admin access from the Supabase SQL Editor (for example, if the migration has already been applied):
 

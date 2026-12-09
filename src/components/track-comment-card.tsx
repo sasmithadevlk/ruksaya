@@ -12,23 +12,23 @@ export function TrackCommentCard({
     <article
       className={`border p-4 backdrop-blur-lg ${
         comment.is_artist
-          ? "border-[#5bc0be]/35 bg-[#5bc0be]/[0.09]"
+          ? "border-[var(--accent)]/35 bg-[var(--accent)]/[0.09]"
           : pinned
-            ? "border-[#5bc0be]/35 bg-[#5bc0be]/[0.07]"
+            ? "border-[var(--accent)]/35 bg-[var(--accent)]/[0.07]"
             : "border-white/10 bg-white/[0.035]"
       }`}
     >
       <header className="mb-2 flex flex-wrap items-center gap-2">
-        <span className={`min-w-0 break-words text-sm font-semibold ${comment.is_artist ? "text-[#6fffe9]" : "text-white/75"}`}>
+        <span className={`min-w-0 break-words text-sm font-semibold ${comment.is_artist ? "text-[var(--accent)]" : "text-white/75"}`}>
           {comment.author_name}
         </span>
         {comment.is_artist ? (
-          <span className="border border-[#5bc0be]/35 bg-[#5bc0be]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#a6fff2]">
+          <span className="border border-[var(--accent)]/35 bg-[var(--accent)]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]">
             Artist
           </span>
         ) : null}
         {pinned ? (
-          <span className="inline-flex items-center gap-1 border border-[#d4f36a]/35 bg-[#d4f36a]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#d4f36a]">
+          <span className="inline-flex items-center gap-1 border border-[var(--accent)]/35 bg-[var(--accent)]/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--accent)]">
             <Pin size={11} />
             Pinned by artist
           </span>

@@ -167,8 +167,8 @@ export function CreditSubmissionForm({
   }
 
   return (
-    <form onSubmit={submit} className="mt-4 rounded-xl border border-[#5bc0be]/20 bg-[#0b132b]/70 p-4">
-      <h3 className="font-semibold text-[#6fffe9]">Music Credits &amp; DNA</h3>
+    <form onSubmit={submit} className="mt-4 rounded-xl border border-[var(--accent)]/20 bg-[var(--background)]/70 p-4">
+      <h3 className="font-semibold text-[var(--accent)]">Music Credits &amp; DNA</h3>
       <p className="mt-1 text-xs leading-5 text-white/50">
         Search for an existing contributor or add a new one. Composer, lyricist, mixing, and mastering credits are required; if a role does not apply, provide a reason.
       </p>
@@ -188,21 +188,21 @@ export function CreditSubmissionForm({
               disabled={busy}
             />
             {(contributorsByRole[role.slug] ?? []).map((contributor, index) => (
-              <label key={`${role.slug}-${contributor.id ?? contributor.name}-${index}`} className="block rounded-lg border border-white/[0.07] bg-[#1c2541]/60 p-2.5 text-xs text-white/60">
+              <label key={`${role.slug}-${contributor.id ?? contributor.name}-${index}`} className="block rounded-lg border border-white/[0.07] bg-[var(--surface-elevated)]/60 p-2.5 text-xs text-white/60">
                 <span className="mb-2 block">Optional photo for {contributor.name} · JPG, PNG, or WebP · up to 5 MB</span>
                 <input
                   type="file"
                   name={`avatar-${role.slug}-${index}`}
                   accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                   aria-label={`Photo for ${contributor.name}`}
-                  className="block w-full text-[11px] text-white/55 file:mr-2 file:rounded-md file:border-0 file:bg-[#3a506b] file:px-2 file:py-1 file:text-white"
+                  className="block w-full text-[11px] text-white/55 file:mr-2 file:rounded-md file:border-0 file:bg-[var(--accent)] file:px-2 file:py-1 file:text-white"
                 />
               </label>
             ))}
             {role.required ? (
               <>
                 <label className="flex items-center gap-2 text-xs text-white/60">
-                  <input type="checkbox" name={`na-${role.slug}`} className="accent-[#5bc0be]" />
+                  <input type="checkbox" name={`na-${role.slug}`} className="accent-[var(--accent)]" />
                   Not applicable
                 </label>
                 <input
@@ -210,7 +210,7 @@ export function CreditSubmissionForm({
                   maxLength={500}
                   placeholder="Reason if not applicable"
                   aria-label={`${role.label} not applicable reason`}
-                  className="h-9 w-full rounded-lg border border-white/10 bg-[#1c2541] px-3 text-xs text-white placeholder:text-white/35"
+                  className="h-9 w-full rounded-lg border border-white/10 bg-[var(--surface-elevated)] px-3 text-xs text-white placeholder:text-white/35"
                 />
               </>
             ) : null}
@@ -219,12 +219,12 @@ export function CreditSubmissionForm({
       </div>
 
       <label className="mt-4 flex items-start gap-2 text-xs leading-5 text-white/65">
-        <input type="checkbox" name="creditsConfirmed" className="mt-1 accent-[#5bc0be]" />
+        <input type="checkbox" name="creditsConfirmed" className="mt-1 accent-[var(--accent)]" />
         I confirm these credits are accurate and authorized.
       </label>
-      {error ? <p role="alert" className="mt-3 text-sm text-[#6fffe9]">{error}</p> : null}
+      {error ? <p role="alert" className="mt-3 text-sm text-[var(--accent)]">{error}</p> : null}
       <div className="mt-4 flex flex-wrap gap-2">
-        <button disabled={busy} className="rounded-lg bg-[#5bc0be] px-4 py-2 text-sm font-semibold text-[#0b132b] disabled:opacity-50">
+        <button disabled={busy} className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--button-text)] disabled:opacity-50">
           {busy ? "Submitting…" : "Submit for approval"}
         </button>
         <button type="button" disabled={busy} onClick={onSubmitted} className="rounded-lg border border-white/10 px-4 py-2 text-sm text-white/70 disabled:opacity-50">

@@ -1,32 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F5F1E9;
-  --surface: #EAE4DA;
-  --surface-elevated: #DED6CC;
-  --primary: #344B37;
-  --secondary: #667C65;
-  --accent: #986477;
-  --highlight: #D4F36A;
-  --text: #272421;
-  --text-muted: #817B73;
-  --border: #D5CDC2;
-  --button-text: #F5F1E9;
-  --ui-radius: 12px;
+  --background: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-elevated: var(--background);
+  --primary: #000000;
+  --secondary: #767676;
+  --accent: #767676;
+  --highlight: #767676;
+  --text: #000000;
+  --text-muted: #767676;
+  --border: color-mix(in srgb, #767676 32%, transparent);
+  --button-text: #FFFFFF;
+  --ui-radius: 4px;
 }
 
 .dark {
-  --background: #111013;
-  --surface: #19171D;
-  --surface-elevated: #29232E;
-  --primary: #D4F36A;
-  --secondary: #A68AAB;
-  --accent: #E9B8C6;
-  --highlight: #D4F36A;
-  --text: #F2EDF2;
-  --text-muted: #9B929F;
-  --border: #342E39;
-  --button-text: #111013;
+  --background: #000000;
+  --surface: #000000;
+  --surface-elevated: var(--background);
+  --primary: #FFFFFF;
+  --secondary: #767676;
+  --accent: #767676;
+  --highlight: #767676;
+  --text: #FFFFFF;
+  --text-muted: #767676;
+  --border: color-mix(in srgb, #767676 42%, transparent);
+  --button-text: #000000;
 }
 
 @theme inline {
@@ -75,11 +75,22 @@ html.dark {
 }
 
 body {
-  background:
-    radial-gradient(circle at 78% -10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 28rem),
-    var(--background);
+  background: var(--background);
   color: var(--text);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--background);
+}
+
+body :where(*) {
+  box-shadow: none !important;
+}
+
+body :where([class*="bg-gradient"], [class*="bg-[radial-gradient"], [class*="background-image:linear-gradient"]) {
+  background-image: none !important;
 }
 
 .app-main {
@@ -113,7 +124,7 @@ a,
 input,
 select,
 textarea {
-  transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, opacity 220ms ease, transform 220ms ease;
+  transition: color 220ms ease, background-color 220ms ease, backdrop-filter 220ms ease, border-color 220ms ease, box-shadow 220ms ease, opacity 220ms ease, transform 220ms ease;
 }
 
 button:focus-visible,
@@ -137,23 +148,32 @@ textarea:focus-visible {
   [class~="bg-[#151936]"], [class^="bg-[#151936]/"], [class*=" bg-[#151936]/"],
   [class~="bg-[#14172f]"], [class^="bg-[#14172f]/"], [class*=" bg-[#14172f]/"],
   [class~="bg-[#25204b]"], [class^="bg-[#25204b]/"], [class*=" bg-[#25204b]/"]) {
-  background-color: var(--surface) !important;
+  background-color: var(--surface-elevated) !important;
 }
 
 :where([class~="bg-[#3a506b]"], [class~="bg-[#292451]"], [class~="bg-[#282456]"]) {
-  background-color: var(--surface-elevated) !important;
+  background-color: var(--accent) !important;
 }
 
 :where([class~="bg-[#11182d]/85"], [class*=" bg-[#11182d]/85"]) {
   background-color: color-mix(in srgb, var(--background) 88%, transparent) !important;
 }
 
-:where([class~="bg-[#5bc0be]"], [class~="bg-[#6fffe9]"]) {
-  background-color: var(--primary) !important;
+:where([class~="bg-[#5bc0be]"], [class~="bg-[#6fffe9]"], [class~="bg-[#776bff]"], [class~="bg-[#d4f36a]"]) {
+  background-color: var(--accent) !important;
 }
 
-:where([class~="bg-[#776bff]"]) {
-  background-color: var(--accent) !important;
+:where(
+  [class^="bg-[#5bc0be]/"], [class*=" bg-[#5bc0be]/"],
+  [class^="bg-[#6fffe9]/"], [class*=" bg-[#6fffe9]/"],
+  [class^="bg-[#776bff]/"], [class*=" bg-[#776bff]/"],
+  [class^="bg-[#d4f36a]/"], [class*=" bg-[#d4f36a]/"]
+) {
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent) !important;
+}
+
+:where([class*="accent-[#5bc0be]"], [class*="accent-[#6fffe9]"]) {
+  accent-color: var(--accent) !important;
 }
 
 :where([class~="text-white"]) {
@@ -169,27 +189,47 @@ textarea:focus-visible {
 }
 
 :where([class~="text-[#5bc0be]"], [class~="text-[#6fffe9]"], [class~="text-[#a6fff2]"]) {
-  color: var(--primary) !important;
+  color: var(--accent) !important;
 }
 
 :where([class^="text-[#5bc0be]/"], [class*=" text-[#5bc0be]/"], [class^="text-[#6fffe9]/"], [class*=" text-[#6fffe9]/"]) {
-  color: var(--primary) !important;
+  color: var(--accent) !important;
 }
 
-:where([class~="text-[#9b8cff]"], [class~="text-[#b8adff]"], [class~="text-[#c7c0ff]"]) {
-  color: var(--secondary) !important;
+:where(
+  [class~="text-[#9b8cff]"],
+  [class~="text-[#a99dff]"],
+  [class~="text-[#aaa0ff]"],
+  [class~="text-[#b8adff]"],
+  [class~="text-[#c7c0ff]"]
+) {
+  color: var(--accent) !important;
 }
 
 :where([class^="border-white/"], [class*=" border-white/"]) {
   border-color: var(--border) !important;
 }
 
-:where([class^="border-[#5bc0be]"], [class*=" border-[#5bc0be]"], [class^="border-[#6fffe9]"], [class*=" border-[#6fffe9]"]) {
-  border-color: var(--primary) !important;
+:where(
+  [class~="border-[#5bc0be]"],
+  [class~="border-[#6fffe9]"],
+  [class~="border-[#776bff]"],
+  [class~="border-[#d4f36a]"]
+) {
+  border-color: var(--accent) !important;
+}
+
+:where(
+  [class^="border-[#5bc0be]/"], [class*=" border-[#5bc0be]/"],
+  [class^="border-[#6fffe9]/"], [class*=" border-[#6fffe9]/"],
+  [class^="border-[#776bff]/"], [class*=" border-[#776bff]/"],
+  [class^="border-[#d4f36a]/"], [class*=" border-[#d4f36a]/"]
+) {
+  border-color: var(--border) !important;
 }
 
 :where([class^="border-[#8f83ff]"], [class*=" border-[#8f83ff]"], [class^="border-[#a99dff]"], [class*=" border-[#a99dff]"]) {
-  border-color: var(--secondary) !important;
+  border-color: var(--accent) !important;
 }
 
 :where([class^="bg-white/"], [class*=" bg-white/"]) {
@@ -197,7 +237,58 @@ textarea:focus-visible {
 }
 
 :where([class*="from-[#25204b]"]) {
-  background-image: linear-gradient(135deg, var(--surface), var(--surface-elevated)) !important;
+  background-image: none !important;
+}
+
+:where(
+  [class~="text-[#66e9ed]"],
+  [class~="text-[#8ee8d7]"],
+  [class~="text-[#d4f36a]"],
+  [class~="text-[#ff9b9b]"],
+  [class*="text-red-"],
+  [class*="text-rose-"],
+  [class*="text-green-"],
+  [class*="text-emerald-"],
+  [class*="text-yellow-"],
+  [class*="text-amber-"],
+  [class*="text-lime-"]
+) {
+  color: var(--accent) !important;
+}
+
+:where(
+  [class*="bg-red-"],
+  [class*="bg-rose-"],
+  [class*="bg-green-"],
+  [class*="bg-emerald-"],
+  [class*="bg-yellow-"],
+  [class*="bg-amber-"],
+  [class*="bg-lime-"]
+) {
+  background-color: color-mix(in srgb, var(--accent) 14%, transparent) !important;
+}
+
+:where(
+  [class*="border-red-"],
+  [class*="border-rose-"],
+  [class*="border-green-"],
+  [class*="border-emerald-"],
+  [class*="border-yellow-"],
+  [class*="border-amber-"],
+  [class*="border-lime-"]
+) {
+  border-color: var(--border) !important;
+}
+
+body [class*="hover:bg-"]:hover:not(:disabled),
+body :where(a, button, [role="button"]):hover:not(:disabled) {
+  @apply backdrop-blur-xl;
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent) !important;
+  background-image: none !important;
+  backdrop-filter: blur(20px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(135%) !important;
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent) !important;
+  color: var(--text) !important;
 }
 
 .scrollbar-none {

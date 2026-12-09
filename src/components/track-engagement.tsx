@@ -12,6 +12,7 @@ import {
   type TrackComment,
 } from "@/lib/track-comments";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { TASTE_CHANGE_EVENT } from "@/lib/recommendations";
 
 function errorText(reason: unknown) {
   return reason instanceof Error ? reason.message : String(reason);
@@ -144,6 +145,7 @@ export function TrackEngagement({
         if (likeError) throw new Error(likeError.message);
       }
       setIsLiked(!isLiked);
+      window.dispatchEvent(new Event(TASTE_CHANGE_EVENT));
     } catch (reason) {
       setError(`Could not update your song like: ${errorText(reason)}`);
       console.error("RUSKAYA song like update failed", reason);
@@ -200,7 +202,7 @@ export function TrackEngagement({
     <section className="mt-8 border-t border-white/10 pt-7" aria-labelledby={titleId}>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#5bc0be]">Community</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)]">Community</p>
           <h2 id={titleId} className="mt-1 flex items-center gap-2 text-xl font-semibold">
             <MessageCircle size={19} />
             Song discussion
@@ -212,7 +214,7 @@ export function TrackEngagement({
             disabled={!userId || loading || busy !== null}
             aria-pressed={isLiked}
             onClick={() => void toggleLike()}
-            className="inline-flex items-center gap-2 border border-[#5bc0be]/30 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-[#6fffe9] backdrop-blur-lg transition hover:bg-[#5bc0be]/10 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 border border-[var(--accent)]/30 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-[var(--accent)] backdrop-blur-lg transition hover:bg-[var(--accent)]/10 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Heart size={17} fill={isLiked ? "currentColor" : "none"} />
             {isLiked ? "Liked" : "Like song"}
@@ -223,8 +225,8 @@ export function TrackEngagement({
       {error ? <p role="alert" className="mb-4 border border-red-300/30 bg-red-500/10 p-3 text-sm text-red-100">{error}</p> : null}
 
       {!loading && userId && isArtistOwner ? (
-        <p className="mb-6 border border-[#5bc0be]/25 bg-[#5bc0be]/[0.06] p-4 text-sm text-white/70 backdrop-blur-lg">
-          Artist replies and comment pins are managed in the <Link href="/artist-studio#your-tracks" className="font-semibold text-[#6fffe9] hover:underline">Artist Studio</Link>.
+        <p className="mb-6 border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] p-4 text-sm text-white/70 backdrop-blur-lg">
+          Artist replies and comment pins are managed in the <Link href="/artist-studio#your-tracks" className="font-semibold text-[var(--accent)] hover:underline">Artist Studio</Link>.
         </p>
       ) : !loading && userId ? (
         <form onSubmit={(event) => void addComment(event, null)} className="mb-6 border border-white/10 bg-white/[0.035] p-4 backdrop-blur-lg">
@@ -236,14 +238,14 @@ export function TrackEngagement({
             maxLength={1000}
             rows={3}
             placeholder="Share a thought about this song…"
-            className="w-full resize-y border border-white/15 bg-black/10 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-[#5bc0be] focus:outline-none"
+            className="w-full resize-y border border-white/15 bg-black/10 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-[var(--accent)] focus:outline-none"
           />
           <div className="mt-3 flex items-center justify-between gap-3">
             <span className="text-xs text-white/40">{commentText.length}/1000</span>
             <button
               type="submit"
               disabled={!commentText.trim() || busy !== null}
-              className="inline-flex items-center gap-2 bg-[#5bc0be] px-4 py-2 text-sm font-semibold text-[#0b132b] disabled:opacity-50"
+              className="inline-flex items-center gap-2 bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--button-text)] disabled:opacity-50"
             >
               <Send size={15} />
               Post comment
@@ -252,7 +254,7 @@ export function TrackEngagement({
         </form>
       ) : !loading ? (
         <p className="mb-6 border border-white/10 bg-white/[0.035] p-4 text-sm text-white/65 backdrop-blur-lg">
-          <Link href="/login" className="font-semibold text-[#6fffe9] hover:underline">Sign in</Link> to like this song or comment and reply in the discussion.
+          <Link href="/login" className="font-semibold text-[var(--accent)] hover:underline">Sign in</Link> to like this song or comment and reply in the discussion.
         </p>
       ) : null}
 
@@ -274,7 +276,7 @@ export function TrackEngagement({
                       setReplyToId(replyToId === comment.id ? null : comment.id);
                       setReplyText("");
                     }}
-                    className="text-xs font-semibold text-[#6fffe9] transition hover:text-white disabled:opacity-50"
+                    className="text-xs font-semibold text-[var(--accent)] transition hover:text-white disabled:opacity-50"
                   >
                     {replyToId === comment.id ? "Cancel reply" : "Reply"}
                   </button>
@@ -293,14 +295,14 @@ export function TrackEngagement({
                         maxLength={1000}
                         rows={2}
                         placeholder="Write a reply…"
-                        className="w-full resize-y border border-white/15 bg-black/10 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-[#5bc0be] focus:outline-none"
+                        className="w-full resize-y border border-white/15 bg-black/10 px-3 py-2 text-sm text-white placeholder:text-white/40 focus:border-[var(--accent)] focus:outline-none"
                       />
                       <div className="mt-3 flex items-center justify-between gap-3">
                         <span className="text-xs text-white/40">{replyText.length}/1000</span>
                         <button
                           type="submit"
                           disabled={!replyText.trim() || busy !== null}
-                          className="inline-flex items-center gap-2 bg-[#5bc0be] px-4 py-2 text-sm font-semibold text-[#0b132b] disabled:opacity-50"
+                          className="inline-flex items-center gap-2 bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--button-text)] disabled:opacity-50"
                         >
                           <Send size={15} />
                           Post reply
@@ -311,7 +313,7 @@ export function TrackEngagement({
                 </div>
               ) : null}
               {replies.length ? (
-                <div className="ml-5 mt-3 space-y-3 border-l-2 border-[#5bc0be]/35 pl-4 sm:ml-8">
+                <div className="ml-5 mt-3 space-y-3 border-l-2 border-[var(--accent)]/35 pl-4 sm:ml-8">
                   {replies.map((reply) => (
                     <TrackCommentCard key={reply.id} comment={reply} pinned={pinnedCommentId === reply.id} />
                   ))}

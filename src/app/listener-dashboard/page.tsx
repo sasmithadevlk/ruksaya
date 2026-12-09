@@ -82,8 +82,8 @@ async function ListenerDashboardContent() {
       <div className="mx-auto max-w-6xl">
         <header className="mb-9 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <Link href="/" className="text-xs font-bold tracking-[0.24em] text-[#6fffe9]">RUSKAYA</Link>
-            <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[#5bc0be]">Listener dashboard</p>
+            <Link href="/" className="text-xs font-bold tracking-[0.24em] text-[var(--accent)]">RUSKAYA</Link>
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent)]">Listener dashboard</p>
             <h1 className="mt-1 text-3xl font-semibold">Your library</h1>
             <p className="mt-2 text-sm text-white/50">{userData.user.email ?? "Signed-in listener"}</p>
           </div>
@@ -96,13 +96,14 @@ async function ListenerDashboardContent() {
         </header>
         <nav
           aria-label="Library sections"
-          className="sticky top-0 z-20 -mx-5 mb-8 flex gap-2 overflow-x-auto border-y border-white/10 bg-[#11182d]/85 px-5 py-3 backdrop-blur-xl md:static md:mx-0 md:flex-wrap md:rounded-xl md:border md:px-3"
+          className="sticky top-0 z-20 -mx-5 mb-8 flex gap-2 overflow-x-auto border-y border-white/10 bg-[var(--background)]/85 px-5 py-3 backdrop-blur-xl md:static md:mx-0 md:flex-wrap md:rounded-xl md:border md:px-3"
         >
-          <a href="#liked-songs" className="inline-flex min-h-11 shrink-0 items-center border border-white/10 px-4 text-xs font-medium text-white/70 hover:border-[#5bc0be]/40 hover:text-[#6fffe9]">Liked songs</a>
-          <a href="#saved-music" className="inline-flex min-h-11 shrink-0 items-center border border-white/10 px-4 text-xs font-medium text-white/70 hover:border-[#5bc0be]/40 hover:text-[#6fffe9]">Saved music</a>
-          <a href="#playlists" className="inline-flex min-h-11 shrink-0 items-center border border-white/10 px-4 text-xs font-medium text-white/70 hover:border-[#5bc0be]/40 hover:text-[#6fffe9]">Playlists</a>
-          <a href="#followed-artists" className="inline-flex min-h-11 shrink-0 items-center border border-white/10 px-4 text-xs font-medium text-white/70 hover:border-[#5bc0be]/40 hover:text-[#6fffe9]">Artists</a>
-          <a href="#explore" className="inline-flex min-h-11 shrink-0 items-center border border-white/10 px-4 text-xs font-medium text-white/70 hover:border-[#5bc0be]/40 hover:text-[#6fffe9]">Explore</a>
+          <a href="#liked-songs" className="inline-flex min-h-11 shrink-0 items-center border border-white/10 px-4 text-xs font-medium text-white/70 hover:border-[var(--accent)]/40 hover:text-[var(--accent)]">Liked songs</a>
+          <a href="#saved-music" className="inline-flex min-h-11 shrink-0 items-center border border-white/10 px-4 text-xs font-medium text-white/70 hover:border-[var(--accent)]/40 hover:text-[var(--accent)]">Saved music</a>
+          <a href="#playlists" className="inline-flex min-h-11 shrink-0 items-center border border-white/10 px-4 text-xs font-medium text-white/70 hover:border-[var(--accent)]/40 hover:text-[var(--accent)]">Playlists</a>
+          <a href="#followed-artists" className="inline-flex min-h-11 shrink-0 items-center border border-white/10 px-4 text-xs font-medium text-white/70 hover:border-[var(--accent)]/40 hover:text-[var(--accent)]">Artists</a>
+          <Link href="/blog" className="inline-flex min-h-11 shrink-0 items-center border border-white/10 px-4 text-xs font-medium text-white/70 hover:border-[var(--accent)]/40 hover:text-[var(--accent)]">Community blog</Link>
+          <a href="#explore" className="inline-flex min-h-11 shrink-0 items-center border border-white/10 px-4 text-xs font-medium text-white/70 hover:border-[var(--accent)]/40 hover:text-[var(--accent)]">Explore</a>
         </nav>
         <ListenerLibrary
           tracks={tracks}
